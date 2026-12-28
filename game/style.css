@@ -1,0 +1,33 @@
+/* Northlight Curling Club page shell: the rink fills the desktop window. */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; height: 100%;
+  background: radial-gradient(1200px 700px at 50% 30%, #173a5c 0%, #081a2e 70%);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+#rink {
+  min-height: 100%;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 12px;
+}
+#game {
+  width: min(1280px, 100vw - 24px);
+  aspect-ratio: 16 / 9;
+  height: auto;
+  border-radius: 14px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(143, 184, 216, 0.35);
+  cursor: crosshair;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+#fallback {
+  color: #9db9d2; font-size: 13px; margin: 10px 0 0;
+  text-align: center; max-width: 900px;
+}
+#game:focus-visible { outline: 3px solid #f2b33d; outline-offset: 3px; }
+@media (max-height: 760px) {
+  #fallback { display: none; }
+  #rink { padding: 4px; }
+}
